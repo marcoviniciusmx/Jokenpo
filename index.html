@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="./script.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <title>Jokenpô</title>
+</head>
+
+<body>
+    <section class="container">
+        <img src="./assets/desfazer.png" alt="reset" class="reset" onclick="reset()">
+        <h1>Jokenpô</h1>
+
+        <div class="buttons">
+            <button id="rock" onclick="playerHuman('rock')"> &#x1FAA8;</button>
+            <button id="paper" onclick="playerHuman('paper')"> &#x1F4C4;</button>
+            <button id="scissors" onclick="playerHuman('scissors')"> &#x2702;</button>
+        </div>
+
+        <div class="texts-score">
+            <p class="choices"></p>
+
+            <p class="my-score"> Minha pontuação: <span class="my-score-counter">0</span></p>
+
+            <p class="machine-score"> Pontuação da Siri: <span class="machine-score-counter">0</span></p>
+
+            <p class="result"></p>
+        </div>
+
+    </section>
+</body>
+
+</html>

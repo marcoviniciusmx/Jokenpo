@@ -1,0 +1,229 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background: url("https://picsum.photos/1920/1080");
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    padding: 20px;
+
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0.14) 0%,
+            rgba(255, 255, 255, 0.14) 50%,
+            rgba(173, 216, 230, 0.25) 100%);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: none;
+    border-radius: 10px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+    text-transform: uppercase;
+    text-align: center;
+    font-size: 2.5rem;
+    letter-spacing: 3px;
+    font-weight: 800;
+    margin-bottom: 30px;
+    color: #111;
+}
+
+.buttons {
+    display: flex;
+    gap: 40px;
+}
+
+button {
+    padding: 10px;
+    font-size: 80px;
+    cursor: pointer;
+    border: none;
+    transition: all .5s ease-in-out;
+    margin: 40px 0;
+    border-radius: 10px;
+}
+
+button:hover {
+    opacity: .7;
+    transform: translateY(-5px);
+}
+
+#rock {
+    background: linear-gradient(135deg,
+            rgba(15, 18, 209, 0.45),
+            rgba(0, 58, 248, 0.87));
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+#paper {
+    background: linear-gradient(135deg,
+            rgba(47, 209, 15, 0.45),
+            rgba(21, 248, 0, 0.87));
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+#scissors {
+    background: linear-gradient(135deg,
+            rgba(209, 15, 15, 0.45),
+            rgba(248, 0, 0, 0.87));
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.texts-score {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 18px;
+    font-weight: 500;
+    font-size: 1.2rem;
+    color: #222;
+}
+
+.my-score,
+.machine-score {
+    background: rgba(255, 255, 255, 0.6);
+    padding: 10px 25px;
+    border-radius: 12px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.my-score span,
+.machine-score span {
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.my-score span {
+    color: #16c60c;
+}
+
+.machine-score span {
+    color: #e81123;
+}
+
+.choices {
+    color: rgba(0, 0, 0, 0.74);
+    animation: fadeUp 1s ease;
+}
+
+.result {
+    margin-top: 10px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: center;
+    color: #111;
+}
+
+.reset {
+    width: 40px;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    cursor: pointer;
+}
+
+.win-glow {
+    animation: goldVictory 1.2s ease forwards;
+    position: relative;
+    overflow: hidden;
+}
+
+/* KEYFRAMES */
+
+@keyframes goldVictory {
+
+    0% {
+        box-shadow: 0 0 0 rgba(255, 215, 0, 0);
+        transform: scale(1);
+    }
+
+    20% {
+        background: radial-gradient(circle at center,
+            rgba(255, 255, 255, 1) 0%,
+            rgba(255, 230, 120, 0.9) 30%,
+            rgba(255, 200, 0, 0.8) 60%,
+            rgba(255, 170, 0, 0.6) 100%);
+        box-shadow:
+            0 0 25px rgba(255, 215, 0, 0.9),
+            0 0 60px rgba(255, 200, 0, 0.8),
+            0 0 100px rgba(255, 180, 0, 0.6);
+        transform: scale(1.05);
+    }
+
+    40% {
+        box-shadow:
+            0 0 35px rgba(255, 215, 0, 1),
+            0 0 80px rgba(255, 200, 0, 0.9),
+            0 0 140px rgba(255, 180, 0, 0.7);
+        transform: scale(1.08);
+    }
+
+    70% {
+        box-shadow:
+            0 0 20px rgba(255, 215, 0, 0.7),
+            0 0 50px rgba(255, 200, 0, 0.5);
+        transform: scale(1.03);
+    }
+
+    100% {
+        background: radial-gradient(circle at center,
+            rgba(255, 255, 255, 1) 0%,
+            rgba(255, 230, 120, 0.9) 30%,
+            rgba(255, 200, 0, 0.8) 60%,
+            rgba(255, 170, 0, 0.6) 100%);
+        box-shadow:
+            0 0 25px rgba(255, 215, 0, 0.9),
+            0 0 60px rgba(255, 200, 0, 0.8),
+            0 0 100px rgba(255, 180, 0, 0.6);
+        transform: scale(1);
+    }
+}
+
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
